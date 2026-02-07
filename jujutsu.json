@@ -1,0 +1,234 @@
+{
+  "name": "jujutsu",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1d2dNu6Dx4VwiP74DzbijXZigUcEeO3Lnfc07KipBoNs",
+          "mode": "list",
+          "cachedResultName": "jujutsu kaisen db",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1d2dNu6Dx4VwiP74DzbijXZigUcEeO3Lnfc07KipBoNs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "personajes",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1d2dNu6Dx4VwiP74DzbijXZigUcEeO3Lnfc07KipBoNs/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "nombre": "={{ $json.body.nombre }}",
+            "fuerza": "={{ $json.body.fuerza }}",
+            "energia_maldita": "={{ $json.body.energia_maldita }}",
+            "habilidad": "={{ $json.body.habilidad }}",
+            "velocidad": "={{ $json.body.velocidad }}",
+            "dominios": "={{ $json.body.dominios }}",
+            "black_flash": "={{ $json.body.black_flash }}",
+            "id": "={{ $json.personaje_id }}",
+            "edad": "={{ $json.body.edad }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "nombre",
+              "displayName": "nombre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "edad",
+              "displayName": "edad",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "fuerza",
+              "displayName": "fuerza",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "energia_maldita",
+              "displayName": "energia_maldita",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "habilidad",
+              "displayName": "habilidad",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "velocidad",
+              "displayName": "velocidad",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "dominios",
+              "displayName": "dominios",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "black_flash",
+              "displayName": "black_flash",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        416,
+        0
+      ],
+      "id": "17881fb2-bdda-4b8f-ba85-00db551848db",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "94oMsjbxSZ6zkiwI",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "action": "generate",
+        "dataPropertyName": "personaje_id"
+      },
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "2dc8a5ec-2cdf-40c2-9c46-54954c5e9d06",
+      "name": "Crypto"
+    },
+    {
+      "parameters": {
+        "path": "c577dc35-98a9-4956-aff5-2fd1aca48fb3",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -16,
+        0
+      ],
+      "id": "6f8ca1ab-76d8-4b7a-b749-47831f34d78b",
+      "name": "Webhook",
+      "webhookId": "c577dc35-98a9-4956-aff5-2fd1aca48fb3"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        640,
+        0
+      ],
+      "id": "ea5ecfb5-2e96-4bfd-b37c-bd9b2624e76b",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Crypto": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Crypto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "71b1968c-b857-461d-88aa-03fc968ca8ed",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "1585bda850185700f607100fb107670d67dbae7bda02dac857b11c2016d9cd34"
+  },
+  "id": "VNY2uKQwbw0veR_UhgaMa",
+  "tags": []
+}
